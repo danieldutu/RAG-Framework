@@ -1,15 +1,4 @@
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><img src="../../../logo/ING-8c32bac2.png" alt="ING Logo" width="150"/></td>
-      <td align="center"><h1>RAG Package</h1></td>
-      <td align="center"><img src="../../../logo/wbaa_logo.png" alt="WBAA Logo" width="150"/></td>
-    </tr>
-  </table>
-</div>
-
 A robust Retrieval-Augmented Generation (RAG) solution for processing PDF documents, generating well-cited answers, creating evidence documents, and annotating source materials.
-Developed by WBAA DS Squad.
 
 ## Features
 
@@ -288,5 +277,6 @@ Contributions are welcome! Please follow these steps:
 
 
 ## Contact
+
 
 For questions or support, please open WBAA team member. 
