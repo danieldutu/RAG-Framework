@@ -1,0 +1,61 @@
+name: "Package for PDF annotator CI"
+
+trigger:
+  branches:
+    include:
+      - '*'
+  tags:
+    include:
+      - '*'
+  paths:
+    include:
+      - 'src/pdf-annotator/**'
+
+# Add the DS-Core repository as resource
+resources:
+  repositories:
+    - repository: ds-core
+      type: git
+      name: IngOne/P25433-OCC-templates
+      ref: stable
+
+
+stages:
+  - stage: lint
+    jobs:
+    - job: lint
+      steps:
+        - task: UsePythonVersion@0
+          inputs:
+            versionSpec: 3.11
+        - script: pip install -U pip
+          displayName: "Upgrade pip"
+        - script: pip install pre-commit
+          displayName: "Install linting requirements"
+        - script: pre-commit run --all-files --show-diff-on-failure
+          workingDirectory: $(Build.SourcesDirectory)/src/pdf-annotator
+          displayName: "Run pre-commit"
+  - stage: test
+    displayName: "Test"
+    jobs:
+      - template: .azure/test-cov/template.yml@ds-core
+        parameters:
+          coverageThreshold: 50
+          additionalTestParameters: "tests"
+          enableCaching: false
+          environmentOptions:
+            - pythonVersion: "3.11"
+              image: "ubuntu-latest"
+              runCoverage: true
+              extraAptPackages: "libpoppler-cpp-dev mupdf libmupdf-dev poppler-utils"
+          testingDirectory: src/pdf-annotator
+
+  - stage: release
+    # To run this stage and onwards when branch is main, and we have a v tag (vX.X.X)
+    condition: >
+      startsWith(variables['Build.SourceBranch'], 'refs/tags/v')
+    jobs:
+      - template: .azure/release/template.yml@ds-core
+        parameters:
+          pythonVersion: "3.11"
+          artifactFeed: P10926-outgoing

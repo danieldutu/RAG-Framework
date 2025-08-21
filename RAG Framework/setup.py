@@ -1,0 +1,31 @@
+from setuptools import setup, find_packages
+
+setup(
+    name="rag_pkg",
+    version="0.1.0",
+    packages=find_packages(where="src"),
+    package_dir={"": "src"},
+    install_requires=[
+        "langchain",
+        "langchain-core",
+        "langchain-google-genai",
+        "openai",
+        "google-cloud-aiplatform",
+        "google-ai-generativelanguage",
+        "pydantic",
+        "PyPDF2",
+        "pymupdf",
+        "reportlab",
+        "matplotlib",
+        "numpy",
+        "pandas",
+        "argparse",
+        "tqdm",
+        "opentelemetry-api",
+        "opentelemetry-sdk",
+        "opentelemetry-exporter-otlp",
+        "filetype",
+        "python-dotenv",
+    ],
+    python_requires=">=3.8",
+) 

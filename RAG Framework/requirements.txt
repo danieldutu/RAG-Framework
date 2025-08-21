@@ -1,0 +1,33 @@
+# Core RAG packages
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-google-genai>=0.0.5
+openai>=1.0.0
+google-cloud-aiplatform>=1.0.0
+google-ai-generativelanguage>=0.0.1
+pydantic>=2.0.0
+PyPDF2>=3.0.0
+pymupdf>=1.25.0
+reportlab>=4.0.0
+matplotlib>=3.0.0
+numpy>=1.20.0
+pandas>=1.0.0
+argparse>=1.4.0
+tqdm>=4.0.0
+
+# OpenTelemetry
+opentelemetry-api>=1.0.0
+opentelemetry-sdk>=1.0.0
+opentelemetry-exporter-otlp>=1.0.0
+
+# PDF processing
+pypdf>=3.0.0
+filetype>=1.0.0
+
+# Utilities
+python-dotenv>=0.15.0
+
+# Document processing
+docx2txt>=0.8
+python-pptx>=0.6.0
+openpyxl>=3.0.0 

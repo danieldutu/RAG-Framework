@@ -1,0 +1,142 @@
+[tool.pdm.build]
+includes = []
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+
+[project]
+name = "pdf_annotator"
+description = "Package for PDF annotation"
+readme = "README.md"
+authors = [
+    {name = "Max Baak", email = "max.baak@ing.com"},
+    {name = "Morris Groot Beumer", email = "morris.groot.beumer@ing.com"},
+    {name = "Tomasz Waleń", email = "tomasz.walen@ing.com"},
+]
+dynamic = ["version"]
+dependencies = [
+    "click>=8.1.7,<9.0.0",
+    "pymupdf>=1.24.12,<2.0.0",
+]
+requires-python = "<4.0,>=3.10"
+
+[project.optional-dependencies]
+dev = [
+  "pre-commit",
+  "bump2version",
+  "jupytext",
+  "pdf_annotator[test,test-cov]"
+]
+test = [
+  "pytest",
+  "pytest-ordering",
+]
+test-cov = [
+  "coverage",
+  "pytest-cov"
+]
+
+[project.urls]
+repository = "https://dev.azure.com/INGCDaaS/IngOne/_git/P10926-genai-data-extraction"
+
+[tool.pdm.version]
+source = "file"
+path = "src/pdf_annotator/version.py"
+
+[tool.black]
+line-length = 140
+target-version = ["py310"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 140
+
+[tool.ruff.lint]
+extend-select = [
+    "E", # pyflakes `E`
+    "W", # pyflakes `W`
+    "I", # isort
+    "TID", # flake8-tidy-imports
+    "UP", # pyupgrade
+    "D212", # pydocstyle
+    "D411", # pydocstyle
+    "C4",  # flake8-comprehensions
+    "EM", # flake8-errmsg
+    "FA", # flake8-future-annotations
+    "PIE", # flake8-pie
+    "RET", # flake8-return
+    "SIM", # flake8-simplify
+    "TCH", # flake8-type-checking
+    "PTH", # flake8-use-pathlib
+    "PL", # pylint
+    "PERF", # perflint
+    "ANN",  # annotation
+    "FURB",  # refurb
+    "B", # bugbear
+    "A", # builtins
+    "TRY",  # try-except
+    "LOG",  # logging
+    "G", # logging format
+    "DOC", # docstrings
+    "D417", # doc argument
+    "D103",
+    "D2",
+    "S",
+    "N",
+    # "FAST",  # fastapi => enable
+]
+ignore = [
+    "PLR0912", # too many branches
+    "PLR0913", # Too many arguments in function definitio
+    "PLR0914", #  too many locals
+    "PLR2004", # Magic value used in comparison
+    "PLR1722", # Use `sys.exit()` instead of `exit`
+    "PLR0917", # too many ...
+    "ANN003", # no annotations for kwargs
+    "ANN401", # any allowed for now
+    "DOC502",
+    "D205",
+    "S404",
+    "S607",
+    "S603",
+    "ANN101", # self needs no annotation
+
+]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "D",  # tests do not require documentation
+    "S101",  # asserts
+    "INP001",  # tests do not require to be a package
+    "ANN",  # tests do not require annotations
+    "CPY",
+    "ARG",
+]
+"version.py" = [
+    "D",  # tests do not require documentation
+    "S101",  # asserts
+    "INP001",  # tests do not require to be a package
+    "ANN",  # tests do not require annotations
+    "CPY",
+    "ARG",
+]
+
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-decorators = ["pydantic.validate_call"]
+
+[tool.mypy]
+plugins = [
+  "pydantic.mypy"
+]
+no_implicit_optional = true
+ignore_missing_imports = true
